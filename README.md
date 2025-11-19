@@ -18,87 +18,203 @@
 
 [![Get help on Slack](http://img.shields.io/badge/slack-nf--core%20%23rnaseqleo-4A154B?labelColor=000000&logo=slack)](https://nfcore.slack.com/channels/rnaseqleo)[![Follow on Bluesky](https://img.shields.io/badge/bluesky-%40nf__core-1185fe?labelColor=000000&logo=bluesky)](https://bsky.app/profile/nf-co.re)[![Follow on Mastodon](https://img.shields.io/badge/mastodon-nf__core-6364ff?labelColor=FFFFFF&logo=mastodon)](https://mstdn.science/@nf_core)[![Watch on YouTube](http://img.shields.io/badge/youtube-nf--core-FF0000?labelColor=000000&logo=youtube)](https://www.youtube.com/c/nf-core)
 
-## Introduction
+# nf-core/rnaseqleo
 
-**nf-core/rnaseqleo** is a bioinformatics pipeline that ...
+### Automated RNA-Seq Processing and Quantification Workflow
 
-<!-- TODO nf-core:
-   Complete this sentence with a 2-3 sentence summary of what types of data the pipeline ingests, a brief overview of the
-   major pipeline sections and the types of output it produces. You're giving an overview to someone new
-   to nf-core here, in 15-20 seconds. For an example, see https://github.com/nf-core/rnaseq/blob/master/README.md#introduction
--->
+---
 
-<!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
-     workflows use the "tube map" design for that. See https://nf-co.re/docs/guidelines/graphic_design/workflow_diagrams#examples for examples.   -->
-<!-- TODO nf-core: Fill in short bullet-pointed list of the default steps in the pipeline -->1. Read QC ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))2. Present QC for raw reads ([`MultiQC`](http://multiqc.info/))
+## Overview
+
+`nf-core/rnaseqleo` is a modular and reproducible **Nextflow DSL2** workflow for RNA sequencing (RNA-seq) data analysis.  
+It integrates established bioinformatics tools including **FastQC**, **TrimGalore**, **Salmon**, and **MultiQC** to automate key steps of RNA-seq data processing — from quality control and trimming to transcript quantification and reporting.
+
+This workflow was developed as part of a **Master’s course in Bioinformatics**, focusing on **reproducibility**, **FAIR principles**, and **nf-core workflow design**.
+
+---
+
+## Features
+
+- Supports both **local FASTQ inputs** and **SRA accessions** (via `nf-core/fetchngs`).
+- Performs automated:
+  - Quality control (`FastQC`)
+  - Adapter trimming (`TrimGalore`)
+  - Transcript quantification (`Salmon`)
+  - Report summarization (`MultiQC`)
+- Builds or uses precomputed **Salmon transcript indices**
+- Produces a combined **gene expression matrix (`salmon_counts_matrix.tsv`)**
+- Fully **containerized** for reproducibility (Docker / Singularity)
+- Modularized to align with **nf-core DSL2** standards
+
+---
+
+## Pipeline Workflow
+
+1. **Input acquisition**  
+   - Either provide a local `samplesheet.csv`  
+   - Or list SRA accessions (`--sra_ids`) to fetch FASTQ files automatically via `nf-core/fetchngs`.
+
+2. **Quality control**  
+   - Performed using **FastQC**, summarized by **MultiQC**.
+
+3. **Trimming**  
+   - **TrimGalore** removes adapters and low-quality bases.
+
+4. **Quantification**  
+   - **Salmon** performs quasi-mapping-based transcript quantification.
+
+5. **Report generation**  
+   - **MultiQC** produces a final HTML report combining all results.
+   - A merged **gene count matrix** is produced for downstream analysis.
+
+---
+
+## Pipeline Structure
+
+```
+.
+├── main.nf                     # Main entry point
+├── workflows/
+│   └── rnaseqleo.nf            # Core workflow logic
+├── subworkflows/
+│   └── local/                  # Custom local modules
+├── modules/
+│   └── nf-core/                # nf-core standard modules
+├── conf/
+│   └── genomes.config          # Genome configurations
+├── assets/
+│   └── multiqc_config.yml      # MultiQC templates
+└── README.md                   # This file
+```
+
+---
+
+## Installation
+
+### Requirements
+- **Nextflow ≥ v23.10**
+- **Docker** or **Singularity**
+- (Optional) **Git** for version control
+
+### Clone the Repository
+```bash
+git clone https://github.com/yourusername/nf-core-rnaseqleo.git
+cd nf-core-rnaseqleo
+```
+
+### Test Run
+You can test the workflow with example data:
+```bash
+nextflow run main.nf -profile docker,test
+```
+
+---
 
 ## Usage
 
-> [!NOTE]
-> If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/usage/installation) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/usage/introduction#how-to-run-a-pipeline) with `-profile test` before running the workflow on actual data.
-
-<!-- TODO nf-core: Describe the minimum required steps to execute the pipeline, e.g. how to prepare samplesheets.
-     Explain what rows and columns represent. For instance (please edit as appropriate):
-
-First, prepare a samplesheet with your input data that looks as follows:
-
-`samplesheet.csv`:
-
-```csv
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-```
-
-Each row represents a fastq file (single-end) or a pair of fastq files (paired end).
-
--->
-
-Now, you can run the pipeline using:
-
-<!-- TODO nf-core: update the following command to include all required parameters for a minimal example -->
-
+### Example 1 – Using local FASTQ files
 ```bash
-nextflow run nf-core/rnaseqleo \
-   -profile <docker/singularity/.../institute> \
-   --input samplesheet.csv \
-   --outdir <OUTDIR>
+nextflow run main.nf     --input samplesheet.csv     --genome GRCh38     --outdir results/     -profile docker
 ```
 
-> [!WARNING]
-> Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/usage/getting_started/configuration#custom-configuration-files).
+### Example 2 – Using SRA IDs
+```bash
+nextflow run main.nf     --sra_ids SRR1234567,SRR1234568     --genome GRCh38     --outdir results/     -profile docker
+```
 
-For more details and further functionality, please refer to the [usage documentation](https://nf-co.re/rnaseqleo/usage) and the [parameter documentation](https://nf-co.re/rnaseqleo/parameters).
+### Parameters
+| Parameter | Description |
+|------------|-------------|
+| `--input` | Path to a local samplesheet CSV |
+| `--sra_ids` | Comma-separated list of SRA run accessions |
+| `--genome` | Genome key as defined in `genomes.config` |
+| `--outdir` | Output directory for results |
 
-## Pipeline output
+---
 
-To see the results of an example test run with a full size dataset refer to the [results](https://nf-co.re/rnaseqleo/results) tab on the nf-core website pipeline page.
-For more details about the output files and reports, please refer to the
-[output documentation](https://nf-co.re/rnaseqleo/output).
+## Output Structure
 
-## Credits
+```
+results/
+ ├── fetchngs/                   # Fetched FASTQ files (if using SRA)
+ ├── fastqc/                     # Quality control reports
+ ├── trim_galore/                # Trimmed reads
+ ├── salmon/                     # Quantification results
+ ├── expression/                 # Combined expression matrix
+ │   └── salmon_counts_matrix.tsv
+ ├── multiqc_report.html         # Aggregated QC report
+ └── pipeline_info/              # Versions and logs
+```
 
-nf-core/rnaseqleo was originally written by Leo.
+---
 
-We thank the following people for their extensive assistance in the development of this pipeline:
+## Example Outputs
 
-<!-- TODO nf-core: If applicable, make list of people who have also contributed -->
+| Output | Description |
+|--------|--------------|
+| `multiqc_report.html` | Combined summary of QC metrics |
+| `salmon_counts_matrix.tsv` | Transcript counts per sample |
+| `*_quant.sf` | Individual Salmon quantification files |
 
-## Contributions and Support
+---
 
-If you would like to contribute to this pipeline, please see the [contributing guidelines](.github/CONTRIBUTING.md).
+## Reproducibility and FAIR Principles
 
-For further information or help, don't hesitate to get in touch on the [Slack `#rnaseqleo` channel](https://nfcore.slack.com/channels/rnaseqleo) (you can join with [this invite](https://nf-co.re/join/slack)).
+This workflow adheres to the **FAIR** and **reproducibility** principles through:
 
-## Citations
+- **Version control:** All code hosted on GitHub with tagged releases.  
+- **Containerization:** Docker and Singularity ensure consistent environments.  
+- **Metadata tracking:** Tool versions saved as YAML in `pipeline_info/`.  
+- **Transparency:** All parameters and configuration schemas are public.  
+- **Accessibility:** Open-source license for reuse and modification.
 
-<!-- TODO nf-core: Add citation for pipeline after first release. Uncomment lines below and update Zenodo doi and badge at the top of this file. -->
-<!-- If you use nf-core/rnaseqleo for your analysis, please cite it using the following doi: [10.5281/zenodo.XXXXXX](https://doi.org/10.5281/zenodo.XXXXXX) -->
+To ensure reproducibility, every run is logged, including:
+- Container image digests
+- Software versions
+- Parameter schema
+- System environment
 
-<!-- TODO nf-core: Add bibliography of tools and data used in your pipeline -->
+---
 
-An extensive list of references for the tools used by the pipeline can be found in the [`CITATIONS.md`](CITATIONS.md) file.
+## Citation
 
-You can cite the `nf-core` publication as follows:
+- Di Tommaso *et al.* (2017) *Nextflow enables reproducible computational workflows.* *Nature Biotechnology.*
+- Ewels *et al.* (2020) *The nf-core framework for community-curated bioinformatics pipelines.* *Nature Biotechnology.*
+
+---
+
+## Author and Acknowledgements
+
+**Author:** 
+Leo Krappen
+
+**Acknowledgements:**  
+I would like to thank the instructors of the Bioinformatics Workflow course, as well as the nf-core community for providing documentation and open-source modules that served as the foundation for this project.
+
+---
+
+## License
+
+This project is released under the **MIT License**.  
+You are free to use, modify, and distribute it with proper attribution.
+
+---
+
+## References
+
+- Di Tommaso, P. *et al.* (2017). *Nextflow enables reproducible computational workflows.* Nature Biotechnology, 35(4):316–319.  
+- Ewels, P. *et al.* (2020). *The nf-core framework for community-curated bioinformatics pipelines.* Nature Biotechnology, 38:276–278.  
+- Patro, R. *et al.* (2017). *Salmon provides fast and bias-aware quantification of transcript expression.* Nature Methods, 14(4):417–419.  
+- Wang, Z., Gerstein, M., Snyder, M. (2009). *RNA-Seq: a revolutionary tool for transcriptomics.* Nature Reviews Genetics, 10(1):57–63.  
+- Andrews, S. (2010). *FastQC: a quality control tool for high throughput sequence data.* Babraham Bioinformatics, Babraham Institute. [http://www.bioinformatics.babraham.ac.uk/projects/fastqc/](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/)  
+- Krueger, F. (2015). *Trim Galore: A wrapper tool around Cutadapt and FastQC to consistently apply quality and adapter trimming to FastQ files.* Babraham Bioinformatics, Babraham Institute. [http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)  
+- Patro, R., Duggal, G., Love, M. I., Irizarry, R. A., & Kingsford, C. (2017). *Salmon provides fast and bias-aware quantification of transcript expression.* **Nature Methods**, 14(4), 417–419.  
+- Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). *MultiQC: summarize analysis results for multiple tools and samples in a single report.* **Bioinformatics**, 32(19), 3047–3048.  
+- Kim, D., Paggi, J. M., Park, C., Bennett, C., & Salzberg, S. L. (2019). *HISAT2 and HISAT-genotype: graph-based alignment of next-generation sequencing reads to a population of genomes.* **Nature Biotechnology**, 37, 907–915.  
+- Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., & Durbin, R. (2009). *The Sequence Alignment/Map format and SAMtools.* **Bioinformatics**, 25(16), 2078–2079.  
+- Liao, Y., Smyth, G. K., & Shi, W. (2014).
+
+---
 
 > **The nf-core framework for community-curated bioinformatics pipelines.**
 >
