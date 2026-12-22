@@ -1,0 +1,5 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	8f/5052bc	63254	CREATE_ID_CSV (create_id_csv)	CACHED	0	2025-11-18 19:15:03.935	105ms	1s	-	-	-	-	-
+3	0b/1d4b11	63274	FETCHNGS (fetchngs)	CACHED	0	2025-11-18 19:15:04.093	4m 16s	4m 16s	-	-	-	-	-
+2	5c/0f5c2c	65944	NFCORE_RNASEQLEO:RNASEQLEO:GFFREAD (ref)	CACHED	0	2025-11-18 19:19:20.747	3.6s	0ms	69.0%	5.1 MB	9.7 MB	23.3 MB	1.4 MB
+10	f8/033987	70919	NFCORE_RNASEQLEO:RNASEQLEO:FASTQC (SRX19013259_SRR23059932_1.fastq)	ABORTED	-	2025-11-18 19:32:08.404	-	-	-	-	-	-	-

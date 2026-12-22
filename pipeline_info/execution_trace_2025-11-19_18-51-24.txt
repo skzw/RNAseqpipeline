@@ -1,0 +1,4 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	49/98aedc	61545	CREATE_ID_CSV (create_id_csv)	COMPLETED	0	2025-11-19 18:52:25.945	65ms	1s	-	-	-	-	-
+3	90/c12189	61565	FETCHNGS (fetchngs)	COMPLETED	0	2025-11-19 18:52:26.049	3m 46s	3m 46s	-	-	-	-	-
+2	dc/8200e2	62391	NFCORE_RNASEQLEO:RNASEQLEO:GFFREAD (ref)	ABORTED	-	2025-11-19 18:56:12.547	-	-	-	-	-	-	-

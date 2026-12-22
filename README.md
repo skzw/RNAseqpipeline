@@ -5,28 +5,21 @@
   </picture>
 </h1>
 
-[![GitHub Actions CI Status](https://github.com/nf-core/rnaseqleo/actions/workflows/nf-test.yml/badge.svg)](https://github.com/nf-core/rnaseqleo/actions/workflows/nf-test.yml)
-[![GitHub Actions Linting Status](https://github.com/nf-core/rnaseqleo/actions/workflows/linting.yml/badge.svg)](https://github.com/nf-core/rnaseqleo/actions/workflows/linting.yml)[![AWS CI](https://img.shields.io/badge/CI%20tests-full%20size-FF9900?labelColor=000000&logo=Amazon%20AWS)](https://nf-co.re/rnaseqleo/results)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)
-
-[![Nextflow](https://img.shields.io/badge/version-%E2%89%A524.10.5-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)
-[![nf-core template version](https://img.shields.io/badge/nf--core_template-3.3.2-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/3.3.2)
-[![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
-[![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
-[![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
-[![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/nf-core/rnaseqleo)
-
-[![Get help on Slack](http://img.shields.io/badge/slack-nf--core%20%23rnaseqleo-4A154B?labelColor=000000&logo=slack)](https://nfcore.slack.com/channels/rnaseqleo)[![Follow on Bluesky](https://img.shields.io/badge/bluesky-%40nf__core-1185fe?labelColor=000000&logo=bluesky)](https://bsky.app/profile/nf-co.re)[![Follow on Mastodon](https://img.shields.io/badge/mastodon-nf__core-6364ff?labelColor=FFFFFF&logo=mastodon)](https://mstdn.science/@nf_core)[![Watch on YouTube](http://img.shields.io/badge/youtube-nf--core-FF0000?labelColor=000000&logo=youtube)](https://www.youtube.com/c/nf-core)
-
-# nf-core/rnaseqleo
+# rnaseqleo
 
 ### Automated RNA-Seq Processing and Quantification Workflow
+
+Built with the [nf-core](https://nf-co.re) template (v3.3.2). This is a personal
+project and not an official nf-core pipeline.
+
+[![Nextflow](https://img.shields.io/badge/nextflow-%E2%89%A524.10.5-brightgreen)](https://www.nextflow.io/)
+[![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed)](https://www.docker.com/)
 
 ---
 
 ## Overview
 
-`nf-core/rnaseqleo` is a modular and reproducible **Nextflow DSL2** workflow for RNA sequencing (RNA-seq) data analysis.  
+`rnaseqleo` is a modular and reproducible **Nextflow DSL2** workflow for RNA sequencing (RNA-seq) data analysis.  
 It integrates established bioinformatics tools including **FastQC**, **TrimGalore**, **Salmon**, and **MultiQC** to automate key steps of RNA-seq data processing — from quality control and trimming to transcript quantification and reporting.
 
 This workflow was developed as part of a **Master’s course in Bioinformatics**, focusing on **reproducibility**, **FAIR principles**, and **nf-core workflow design**.
@@ -42,7 +35,7 @@ This workflow was developed as part of a **Master’s course in Bioinformatics**
   - Transcript quantification (`Salmon`)
   - Report summarization (`MultiQC`)
 - Builds or uses precomputed **Salmon transcript indices**
-- Produces a combined **gene expression matrix (`salmon_counts_matrix.tsv`)**
+- Produces a combined **transcript matrix (`salmon_counts_matrix.tsv`)**
 - Fully **containerized** for reproducibility (Docker / Singularity)
 - Modularized to align with **nf-core DSL2** standards
 
@@ -65,7 +58,7 @@ This workflow was developed as part of a **Master’s course in Bioinformatics**
 
 5. **Report generation**  
    - **MultiQC** produces a final HTML report combining all results.
-   - A merged **gene count matrix** is produced for downstream analysis.
+   - A merged **transcript count matrix** is produced for downstream analysis.
 
 ---
 
@@ -98,7 +91,7 @@ This workflow was developed as part of a **Master’s course in Bioinformatics**
 
 ### Clone the Repository
 ```bash
-git clone https://github.com/yourusername/nf-core-rnaseqleo.git
+git clone https://github.com/skzw/nf-core-rnaseqleo.git
 cd nf-core-rnaseqleo
 ```
 
@@ -209,10 +202,7 @@ You are free to use, modify, and distribute it with proper attribution.
 - Andrews, S. (2010). *FastQC: a quality control tool for high throughput sequence data.* Babraham Bioinformatics, Babraham Institute. [http://www.bioinformatics.babraham.ac.uk/projects/fastqc/](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/)  
 - Krueger, F. (2015). *Trim Galore: A wrapper tool around Cutadapt and FastQC to consistently apply quality and adapter trimming to FastQ files.* Babraham Bioinformatics, Babraham Institute. [http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/](http://www.bioinformatics.babraham.ac.uk/projects/trim_galore/)  
 - Patro, R., Duggal, G., Love, M. I., Irizarry, R. A., & Kingsford, C. (2017). *Salmon provides fast and bias-aware quantification of transcript expression.* **Nature Methods**, 14(4), 417–419.  
-- Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). *MultiQC: summarize analysis results for multiple tools and samples in a single report.* **Bioinformatics**, 32(19), 3047–3048.  
-- Kim, D., Paggi, J. M., Park, C., Bennett, C., & Salzberg, S. L. (2019). *HISAT2 and HISAT-genotype: graph-based alignment of next-generation sequencing reads to a population of genomes.* **Nature Biotechnology**, 37, 907–915.  
-- Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis, G., & Durbin, R. (2009). *The Sequence Alignment/Map format and SAMtools.* **Bioinformatics**, 25(16), 2078–2079.  
-- Liao, Y., Smyth, G. K., & Shi, W. (2014).
+- Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). *MultiQC: summarize analysis results for multiple tools and samples in a single report.* **Bioinformatics**, 32(19), 3047–3048.   
 
 ---
 

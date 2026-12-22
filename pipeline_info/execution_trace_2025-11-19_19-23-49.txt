@@ -1,0 +1,4 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	49/98aedc	61545	CREATE_ID_CSV (create_id_csv)	CACHED	0	2025-11-19 18:52:25.945	65ms	1s	-	-	-	-	-
+3	90/c12189	61565	FETCHNGS (fetchngs)	CACHED	0	2025-11-19 18:52:26.049	3m 46s	3m 46s	-	-	-	-	-
+4	81/b432aa	64424	SUBSAMPLE_FASTQ (DRX711565_DRR731558)	FAILED	1	2025-11-19 19:24:38.768	115ms	58ms	-	-	-	-	-

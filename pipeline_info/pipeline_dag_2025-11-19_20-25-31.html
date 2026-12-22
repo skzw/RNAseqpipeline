@@ -1,0 +1,165 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+flowchart TB
+    subgraph " "
+    v2["Channel.fromList"]
+    v8["Channel.of"]
+    v10["accession_ids"]
+    v38["ch_gtf"]
+    v40["ch_fasta"]
+    v53["ch_gtf"]
+    v54["ch_alignment_mode_channel"]
+    v55["ch_lib_type_channel"]
+    v74["Channel.of"]
+    v77["Channel.fromPath"]
+    v80["ch_workflow_summary"]
+    v84["ch_methods_description"]
+    v91["replace_names"]
+    v92["sample_names"]
+    end
+    subgraph " "
+    v7["ch_samplesheet"]
+    v9["ch_sra_ids"]
+    v13["ch_samplesheet"]
+    v15[" "]
+    v22[" "]
+    v26[" "]
+    v29[" "]
+    v31[" "]
+    v32[" "]
+    v33[" "]
+    v34[" "]
+    v35[" "]
+    v37[" "]
+    v42[" "]
+    v43[" "]
+    v44[" "]
+    v47[" "]
+    v50[" "]
+    v52[" "]
+    v57[" "]
+    v58[" "]
+    v59[" "]
+    v64[" "]
+    v94[" "]
+    v95[" "]
+    v96[" "]
+    v99[" "]
+    end
+    v11([CREATE_ID_CSV])
+    v12([FETCHNGS])
+    subgraph NFCORE_RNASEQLEO
+    subgraph RNASEQLEO
+    v27([FASTQC])
+    v28([PRINT_FASTQC_STATISTICS])
+    v30([TRIMGALORE])
+    v41([GFFREAD])
+    v48([SALMON_INDEX])
+    v56([SALMON_QUANT])
+    v93([MULTIQC])
+    v36(( ))
+    v39(( ))
+    v45(( ))
+    v49(( ))
+    v51(( ))
+    v60(( ))
+    v65(( ))
+    v88(( ))
+    v89(( ))
+    v90(( ))
+    v97(( ))
+    end
+    end
+    v3(( ))
+    v14(( ))
+    v16(( ))
+    v2 --> v3
+    v3 --> v7
+    v8 --> v9
+    v10 --> v11
+    v11 --> v12
+    v12 --> v13
+    v12 --> v14
+    v12 --> v16
+    v14 --> v15
+    v16 --> v22
+    v16 --> v26
+    v16 --> v27
+    v27 --> v28
+    v27 --> v65
+    v28 --> v29
+    v16 --> v30
+    v30 --> v35
+    v30 --> v34
+    v30 --> v33
+    v30 --> v32
+    v30 --> v31
+    v30 --> v56
+    v30 --> v36
+    v36 --> v37
+    v38 --> v39
+    v40 --> v41
+    v40 --> v48
+    v39 --> v41
+    v41 --> v44
+    v41 --> v43
+    v41 --> v42
+    v41 --> v45
+    v45 --> v47
+    v45 --> v48
+    v48 --> v56
+    v48 --> v49
+    v48 --> v51
+    v49 --> v50
+    v51 --> v52
+    v53 --> v56
+    v54 --> v56
+    v55 --> v56
+    v45 --> v56
+    v56 --> v59
+    v56 --> v58
+    v56 --> v57
+    v56 --> v60
+    v60 --> v64
+    v74 --> v65
+    v77 --> v88
+    v80 --> v65
+    v84 --> v65
+    v91 --> v93
+    v92 --> v93
+    v65 --> v93
+    v88 --> v93
+    v89 --> v93
+    v90 --> v93
+    v93 --> v96
+    v93 --> v95
+    v93 --> v94
+    v93 --> v97
+    v97 --> v99
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

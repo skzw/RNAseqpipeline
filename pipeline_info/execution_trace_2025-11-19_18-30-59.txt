@@ -1,0 +1,5 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	99/a54c5e	59162	CREATE_ID_CSV (create_id_csv)	COMPLETED	0	2025-11-19 18:31:43.788	87ms	0ms	-	-	-	-	-
+3	65/f4cae0	59182	FETCHNGS (fetchngs)	COMPLETED	0	2025-11-19 18:31:43.934	3m 21s	3m 21s	-	-	-	-	-
+4	ce/ade03d	60018	UNPACK_FASTQ (DRX711565_DRR731558_1)	FAILED	0	2025-11-19 18:35:07.117	181ms	0ms	-	-	-	-	-
+2	26/a95551	59994	NFCORE_RNASEQLEO:RNASEQLEO:GFFREAD (ref)	COMPLETED	0	2025-11-19 18:35:05.530	1.6s	0ms	57.0%	6.1 MB	9.8 MB	23.3 MB	1.4 MB

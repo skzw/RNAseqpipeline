@@ -10,7 +10,11 @@
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["input", "outdir"],
+            "required": [
+                "input",
+                "outdir",
+                "gtf"
+            ],
             "properties": {
                 "input": {
                     "type": "string",
@@ -40,6 +44,19 @@
                     "type": "string",
                     "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
                     "fa_icon": "fas fa-file-signature"
+                },
+                "sra_ids": {
+                    "type": "string",
+                    "description": "Enter SRA IDs to fetch with nf-core/fetchngs",
+                    "fa_icon": "fas fa-address-card"
+                },
+                "salmon_index": {
+                    "type": "string",
+                    "description": "Enter Salmon_index if you don't want to create one."
+                },
+                "gtf": {
+                    "type": "string",
+                    "description": "Enter gtf path."
                 }
             }
         },
@@ -149,7 +166,14 @@
                     "description": "Method used to save pipeline results to output directory.",
                     "help_text": "The Nextflow `publishDir` option specifies which intermediate files should be saved to the output directory. This option tells the pipeline what method should be used to move these files. See [Nextflow docs](https://www.nextflow.io/docs/latest/process.html#publishdir) for details.",
                     "fa_icon": "fas fa-copy",
-                    "enum": ["symlink", "rellink", "link", "copy", "copyNoFollow", "move"],
+                    "enum": [
+                        "symlink",
+                        "rellink",
+                        "link",
+                        "copy",
+                        "copyNoFollow",
+                        "move"
+                    ],
                     "hidden": true
                 },
                 "email_on_fail": {

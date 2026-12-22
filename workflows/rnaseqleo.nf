@@ -12,9 +12,6 @@ include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_rnaseqleo_pipeline'
-include { SAMTOOLS_SORT }         from '../modules/nf-core/samtools/sort/main'
-include { SAMTOOLS_INDEX }        from '../modules/nf-core/samtools/index/main'
-include { SUBREAD_FEATURECOUNTS }         from '../modules/nf-core/subread/featurecounts/main'
 include { GFFREAD } from '../modules/nf-core/gffread/main'
 
 /*
@@ -123,63 +120,34 @@ workflow RNASEQLEO {
     //  GFFREAD (generate transcript FASTA if needed)
     // --------------------------------------------------------------------------
     //ch_transcripts = Channel.empty()
-
+    if (!params.gtf) {
+    error "ERROR: --gtf is required (or set --genome with a configured GTF)."
+    ch_gtf = Channel.value(file(params.gtf))
     if (params.salmon_index) {
         log.info "Using provided Salmon index at: ${params.salmon_index}"
+        ch_salmon_index = Channel.value(file(params.salmon_index))
+        ch_transcripts  = Channel.value([])
         // skip transcriptome generation
     } else {
-        log.info "No Salmon index provided — building index from FASTA and GTF"
+        log.info "No Salmon index provided — building from FASTA and GTF"
+        ch_fasta       = Channel.value(file(params.fasta))
+        ch_meta_gtf    = ch_gtf.map { gtf -> tuple([id: 'ref'], gtf) }
+        ch_transcripts = GFFREAD(ch_meta_gtf, ch_fasta).gffread_fasta.map { it[1] }
+        ch_salmon_index = SALMON_INDEX(ch_fasta, ch_transcripts).index   
+    }
 
-        // Create channels for inputs
-        ch_gtf   = Channel.value(file(params.gtf))
-        ch_fasta = Channel.value(file(params.fasta))
-
-        // Add metadata tuple for GFFREAD
-        ch_meta_gtf = ch_gtf.map { gtf -> tuple([id: 'ref'], gtf) }
-
-        // Run GFFREAD: generates transcripts.fasta from genome.fa + genes.gtf
-        ch_transcript_fasta = GFFREAD(ch_meta_gtf, ch_fasta)
-
-        // Extract transcript FASTA from GFFREAD output
-        ch_transcripts = ch_transcript_fasta.gffread_fasta.map { tuple -> tuple[1] }
-
-        // print the file path of the generated transcript FASTA
-        ch_transcripts.collect { fasta ->
-            log.info "Generated transcript FASTA at: ${fasta}"
-        }
-
-        log.info "Transcript FASTA channel created from GFFREAD output"
-
-        // run Salmon index creation
-
-        ch_salmon_index = SALMON_INDEX(
-        ch_fasta,       // genome FASTA
-        ch_transcripts  // transcript FASTA
-        )
-
-        // Constants
-
-        ch_salmon_index_index = ch_salmon_index.index
-        ch_salmon_index.index.view { "Index emit: ${it}" }
-        ch_salmon_index.versions.view { "Versions emit: ${it}" }
-
-        // Constants
-        ch_gtf                    = Channel.value(file(params.gtf))
-        ch_alignment_mode_channel = Channel.value(false)
-        ch_lib_type_channel       = Channel.value('A')
-
-        // Run quantification
-        ch_salmon_quant = SALMON_QUANT(
-            ch_trimmed_reads,           // tuple(meta, reads)
-            ch_salmon_index_index,      // index
-            ch_gtf,                     // gtf
-            ch_transcripts,             // transcript fasta
-            ch_alignment_mode_channel,  // bool
-            ch_lib_type_channel         // string
-        )
-        // --------------------------------------------------------------------------
-        // Combine Salmon quant.sf outputs into a single count matrix
-        // --------------------------------------------------------------------------
+    // Run quantification
+    SALMON_QUANT(
+    ch_trimmed_reads,
+    ch_salmon_index,
+    ch_gtf,
+    ch_transcripts,
+    Channel.value(false),
+    Channel.value('A')
+   )
+    // --------------------------------------------------------------------------
+    // Combine Salmon quant.sf outputs into a single count matrix
+    // --------------------------------------------------------------------------
 
         ch_salmon_quant_results = SALMON_QUANT.out.results
 
@@ -284,7 +252,7 @@ workflow RNASEQLEO {
 
 
 
-    }
+    
 
     // --------------------------------------------------------------------------
     // MULTIQC and version collation
